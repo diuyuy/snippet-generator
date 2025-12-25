@@ -61,10 +61,6 @@ export async function generateSnippet(allFiles: string[]) {
     console.log(chalk.blue.bold("\nClipboard에 텍스트가 복사되었습니다!"));
   } catch (error) {
     spinner.stop();
-    if (error instanceof Error && error.name === "ExitPromptError") {
-      return;
-    } else {
-      throw error;
-    }
+    throw error;
   }
 }

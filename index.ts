@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+
 import { confirm } from "@inquirer/prompts";
 import * as fg from "fast-glob";
 import { generateSnippet } from "./generate-snippet";
@@ -5,7 +7,7 @@ import { generateSnippet } from "./generate-snippet";
 async function run() {
   try {
     const allFiles = await fg.async(["**/*"], {
-      ignore: ["node_modules/**", ".git/**"],
+      ignore: ["node_modules/**", ".git/**", "dist/**"],
       dot: true,
     });
     while (true) {

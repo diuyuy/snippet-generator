@@ -1,15 +1,24 @@
 {
-  "name": "snippet-generator",
-  "version": "1.0.0",
+  "name": "@diuyuy/snippet-generator",
+  "version": "1.0.1",
+  "main": "dist/index.js",
+  "bin": {
+    "gsnippet": "./dist/index.js"
+  },
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/diuyuy/snippet-generator.git"
+  },
+  "scripts": {
+    "build": "tsup index.ts --format esm,cjs --dts --clean --minify",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "module": "index.ts",
   "type": "module",
   "license": "MIT",
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "tsup": "^8.5.1"
   },
   "peerDependencies": {
     "typescript": "^5"
