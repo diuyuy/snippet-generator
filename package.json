@@ -1,6 +1,6 @@
 {
   "name": "@diuyuy/snippet-generator",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "main": "dist/index.js",
   "bin": {
     "gsnippet": "./dist/index.js"
@@ -10,7 +10,7 @@
     "url": "https://github.com/diuyuy/snippet-generator.git"
   },
   "scripts": {
-    "build": "tsup index.ts --format esm,cjs --dts --clean --minify",
+    "build": "tsup index.ts --format esm,cjs --dts --clean --minify --external clipboardy",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "module": "index.ts",

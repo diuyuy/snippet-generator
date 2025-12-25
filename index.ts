@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 
 import { confirm } from "@inquirer/prompts";
-import * as fg from "fast-glob";
+import fg from "fast-glob";
 import { generateSnippet } from "./generate-snippet";
 
 async function run() {
   try {
-    const allFiles = await fg.async(["**/*"], {
+    const allFiles = await fg(["**/*"], {
       ignore: ["node_modules/**", ".git/**", "dist/**"],
       dot: true,
     });
