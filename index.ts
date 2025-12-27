@@ -2,14 +2,23 @@
 
 import { confirm } from "@inquirer/prompts";
 import fg from "fast-glob";
+import fs from "node:fs";
 import { generateSnippet } from "./generate-snippet";
 
 async function run() {
   try {
+    const gitignoreBuffer = fs.readFileSync(".gitignore");
+    const gitignore = Buffer.from(gitignoreBuffer).toString();
+    const ignoreList = gitignore
+      .split("\n")
+      .map((str) => str.trim())
+      .filter((str) => str !== "" && !str.startsWith("#"));
+
     const allFiles = await fg(["**/*"], {
-      ignore: ["node_modules/**", ".git/**", "dist/**"],
+      ignore: [".git/**", ...ignoreList],
       dot: true,
     });
+
     while (true) {
       await generateSnippet(allFiles);
       console.log("\n------------\n");
