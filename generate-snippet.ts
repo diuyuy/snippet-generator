@@ -24,6 +24,11 @@ export async function generateSnippet(allFiles: string[]) {
     const buffer = fs.readFileSync(answer);
     let texts = buffer.toString();
 
+    const name = await input({
+      message: "Snippet name:",
+      required: true,
+    });
+
     const prefix = await input({
       message: "prefix:",
       required: true,
@@ -51,7 +56,11 @@ export async function generateSnippet(allFiles: string[]) {
     spinner.start();
     const body = texts.split("\n");
 
-    const snippet = JSON.stringify({ prefix, description, body }, null, 2);
+    const snippet = JSON.stringify(
+      { [name]: { prefix, description, body } },
+      null,
+      2
+    ).slice(1, -1);
     await clipboard.write(snippet);
 
     spinner.stop();
